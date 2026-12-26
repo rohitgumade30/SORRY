@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff9a9e">
+  <title>I'm Sorry Vaishu ❤️</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fecfef);
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 24px;
+      box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+      text-align: center;
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .heart {
+      font-size: clamp(45px, 12vw, 60px);
+      animation: beat 1s infinite alternate;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+
+    @keyframes beat {
+      to {
+        transform: scale(1.2);
+      }
+    }
+
+    h1 {
+      color: #ff4d6d;
+      font-size: clamp(23px, 6vw, 28px);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    p {
+      color: #555;
+      font-size: clamp(14px, 4vw, 16px);
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    .highlight {
+      color: #ff4d6d;
+      font-weight: 600;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 13px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      min-height: 48px;
+      touch-action: manipulation;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+      box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+    }
+
+    #yesBtn:hover {
+      background-color: #e03a58;
+      transform: scale(1.05);
+    }
+
+    #noBtn {
+      background-color: #f1f1f1;
+      color: #555;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .success-msg h2 {
+      color: #ff4d6d;
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    /* Mobile responsive design */
+    @media (max-width: 480px) {
+      body {
+        padding: 15px;
+      }
+
+      .card {
+        padding: 30px 20px;
+        border-radius: 20px;
+      }
+
+      .buttons {
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+      }
+
+      .buttons button {
+        width: 100%;
+        max-width: 280px;
+      }
+    }
+
+    /* Very small phones */
+    @media (max-width: 350px) {
+      .card {
+        padding: 25px 15px;
+      }
+
+      p {
+        font-size: 14px;
+      }
+
+      button {
+        font-size: 14px;
+        padding: 12px 15px;
+      }
+    }
+
+    /* Landscape phones */
+    @media (max-height: 500px) and (orientation: landscape) {
+      body {
+        align-items: flex-start;
+      }
+
+      .card {
+        margin: 10px auto;
+        padding: 20px;
+      }
+
+      .heart {
+        font-size: 38px;
+        margin-bottom: 5px;
+      }
+
+      p {
+        margin-bottom: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="mainCard">
+
+    <div id="questionSection">
+
+      <div class="heart">🥺❤️</div>
+
+      <h1>I'm Sorry, Vaishu</h1>
+
+      <p>
+        I hate it when you're upset with me. I messed up,
+        and I'm truly sorry.
+
+        You mean the world to me, and
+        <span class="highlight">
+          I love you so much, Vaishu!
+        </span>
+
+        <br><br>
+        Will you forgive me?
+      </p>
+
+      <div class="buttons">
+        <button id="yesBtn" onclick="forgiveMe()">
+          Yes, I forgive you ❤️
+        </button>
+
+        <button id="noBtn"
+          onmouseenter="moveButton()"
+          onclick="moveButton()">
+          No 😤
+        </button>
+      </div>
+
+    </div>
+
+    <div id="successSection" class="hidden success-msg">
+
+      <div class="heart">🥰💖</div>
+
+      <h1>Yay! Thank you, Vaishu!</h1>
+
+      <p>
+        I promise to make it up to you and always
+        keep that pretty smile on your face.
+
+        <br><br>
+
+        <span class="highlight">
+          Love you forever! ❤️
+        </span>
+      </p>
+
+    </div>
+
+  </div>
+
+  <script>
+    function forgiveMe() {
+      document.getElementById('questionSection')
+        .classList.add('hidden');
+
+      document.getElementById('successSection')
+        .classList.remove('hidden');
+    }
+
+    function moveButton() {
+      const noBtn = document.getElementById('noBtn');
+
+      const padding = 15;
+
+      const maxX = Math.max(
+        padding,
+        window.innerWidth - noBtn.offsetWidth - padding
+      );
+
+      const maxY = Math.max(
+        padding,
+        window.innerHeight - noBtn.offsetHeight - padding
+      );
+
+      const x = padding + Math.random() * (maxX - padding);
+      const y = padding + Math.random() * (maxY - padding);
+
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+      noBtn.style.zIndex = '1000';
+    }
+
+    window.addEventListener('resize', () => {
+      const noBtn = document.getElementById('noBtn');
+
+      if (noBtn.style.position === 'fixed') {
+        noBtn.style.position = '';
+        noBtn.style.left = '';
+        noBtn.style.top = '';
+        noBtn.style.zIndex = '';
+      }
+    });
+  </script>
+
+</body>
+</html>
